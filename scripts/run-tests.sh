@@ -74,19 +74,23 @@ escape_tag() {
 LINES_FILE=$(mktemp)
 TS_NS=$(( $(date +%s) * 1000000000 ))
 
-RESULTS_COUNT=$(jq -r '.results | length' "$REPORT")
+# Bruno 3.x JSON: top-level je pole iterací, každá má .results[].
+# Zploštíme přes [.[].results[]] pro jednotný přístup.
+FLAT=$(mktemp)
+jq '[.[].results[]]' "$REPORT" > "$FLAT"
+RESULTS_COUNT=$(jq -r 'length' "$FLAT")
 echo "[run-tests] results: $RESULTS_COUNT"
 
 for i in $(seq 0 $((RESULTS_COUNT - 1))); do
-  METHOD=$(jq -r ".results[$i].request.method // \"GET\"" "$REPORT")
-  URL=$(jq -r    ".results[$i].request.url    // \"\""    "$REPORT")
-  STATUS=$(jq -r ".results[$i].response.status // 0"      "$REPORT")
-  RT=$(jq -r     ".results[$i].response.responseTime // .results[$i].runtime // 0" "$REPORT")
-  TEST_NAME=$(jq -r ".results[$i].test.filename // .results[$i].suitename // \"unknown\"" "$REPORT")
+  METHOD=$(jq -r ".[$i].request.method // \"GET\"" "$FLAT")
+  URL=$(jq -r    ".[$i].request.url    // \"\""    "$FLAT")
+  STATUS=$(jq -r ".[$i].response.status // 0"      "$FLAT")
+  RT=$(jq -r     ".[$i].response.responseTime // .[$i].runtime // 0" "$FLAT")
+  TEST_NAME=$(jq -r ".[$i].test.filename // .[$i].suitename // \"unknown\"" "$FLAT")
 
-  REQ_FAILED=$(jq -r  ".results[$i].assertionResults[]? | select(.status==\"fail\") | .status" "$REPORT" | head -n1)
-  TEST_FAILED=$(jq -r ".results[$i].testResults[]?      | select(.status==\"fail\") | .status" "$REPORT" | head -n1)
-  ERROR=$(jq -r       ".results[$i].error // empty" "$REPORT")
+  REQ_FAILED=$(jq -r  ".[$i].assertionResults[]? | select(.status==\"fail\") | .status" "$FLAT" | head -n1)
+  TEST_FAILED=$(jq -r ".[$i].testResults[]?      | select(.status==\"fail\") | .status" "$FLAT" | head -n1)
+  ERROR=$(jq -r       ".[$i].error // empty" "$FLAT")
 
   RESULT="pass"
   if [ -n "$REQ_FAILED" ] || [ -n "$TEST_FAILED" ] || [ -n "$ERROR" ]; then
@@ -130,7 +134,7 @@ fi
 PASS=$(grep -c ',result=pass' "$LINES_FILE" || true)
 FAIL=$(grep -c ',result=fail' "$LINES_FILE" || true)
 
-rm -f "$LINES_FILE"
+rm -f "$LINES_FILE" "$FLAT"
 rm -f "$REPORT"
 
 echo
