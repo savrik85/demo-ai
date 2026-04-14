@@ -1,0 +1,16 @@
+{
+  "name": "minibank-api",
+  "version": "1.0.0",
+  "description": "Mock bank REST API for Claude Code demo",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

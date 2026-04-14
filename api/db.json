@@ -1,0 +1,33 @@
+{
+  "accounts": [
+    { "id": "acc_001", "iban": "CZ6508000000192000145399", "owner": "Alice Nováková", "currency": "CZK", "balance": 125430.5, "createdAt": "2024-01-15T10:00:00Z" },
+    { "id": "acc_002", "iban": "CZ6108000000192000145400", "owner": "Bohuslav Dvořák", "currency": "CZK", "balance": 52300, "createdAt": "2024-02-08T11:30:00Z" },
+    { "id": "acc_003", "iban": "CZ6108000000192000145401", "owner": "Cecilie Svobodová", "currency": "EUR", "balance": 8420.75, "createdAt": "2024-03-12T09:15:00Z" },
+    { "id": "acc_004", "iban": "CZ6108000000192000145402", "owner": "Daniel Krejčí", "currency": "CZK", "balance": 980.0, "createdAt": "2024-04-01T13:45:00Z" },
+    { "id": "acc_005", "iban": "CZ6108000000192000145403", "owner": "Eva Procházková", "currency": "USD", "balance": 2150.2, "createdAt": "2024-04-20T08:20:00Z" },
+    { "id": "acc_006", "iban": "CZ6108000000192000145404", "owner": "František Horák", "currency": "CZK", "balance": 310450, "createdAt": "2024-05-05T14:00:00Z" },
+    { "id": "acc_007", "iban": "CZ6108000000192000145405", "owner": "Gabriela Marešová", "currency": "EUR", "balance": 15680.3, "createdAt": "2024-05-22T10:50:00Z" },
+    { "id": "acc_008", "iban": "CZ6108000000192000145406", "owner": "Hana Beránková", "currency": "CZK", "balance": 0, "createdAt": "2024-06-10T12:00:00Z" },
+    { "id": "acc_009", "iban": "CZ6108000000192000145407", "owner": "Igor Pokorný", "currency": "CZK", "balance": 75000, "createdAt": "2024-07-03T16:30:00Z" },
+    { "id": "acc_010", "iban": "CZ6108000000192000145408", "owner": "Jana Veselá", "currency": "EUR", "balance": 3200.5, "createdAt": "2024-08-14T09:00:00Z" }
+  ],
+  "transactions": [
+    { "id": "tx_001", "accountId": "acc_001", "amount": -1250, "currency": "CZK", "counterpartyIban": "CZ6108000000192000999001", "purpose": "Nájem", "createdAt": "2024-09-01T08:00:00Z" },
+    { "id": "tx_002", "accountId": "acc_001", "amount": 35000, "currency": "CZK", "counterpartyIban": "CZ6108000000192000888002", "purpose": "Mzda", "createdAt": "2024-09-02T06:00:00Z" },
+    { "id": "tx_003", "accountId": "acc_001", "amount": -450.5, "currency": "CZK", "counterpartyIban": "CZ6108000000192000777003", "purpose": "Potraviny", "createdAt": "2024-09-03T18:30:00Z" },
+    { "id": "tx_004", "accountId": "acc_002", "amount": -15000, "currency": "CZK", "counterpartyIban": "CZ6108000000192000666004", "purpose": "Hypotéka", "createdAt": "2024-09-05T10:00:00Z" },
+    { "id": "tx_005", "accountId": "acc_003", "amount": 2000, "currency": "EUR", "counterpartyIban": "DE89370400440532013000", "purpose": "Převod", "createdAt": "2024-09-07T12:00:00Z" },
+    { "id": "tx_006", "accountId": "acc_001", "amount": -890, "currency": "CZK", "counterpartyIban": "CZ6108000000192000555005", "purpose": "Pojištění", "createdAt": "2024-09-10T14:20:00Z" },
+    { "id": "tx_007", "accountId": "acc_005", "amount": 500, "currency": "USD", "counterpartyIban": "US64SVBKUS6S3300958879", "purpose": "Freelance", "createdAt": "2024-09-12T09:30:00Z" },
+    { "id": "tx_008", "accountId": "acc_006", "amount": -120000, "currency": "CZK", "counterpartyIban": "CZ6108000000192000444006", "purpose": "Auto", "createdAt": "2024-09-15T11:00:00Z" },
+    { "id": "tx_009", "accountId": "acc_001", "amount": -200, "currency": "CZK", "counterpartyIban": "CZ6108000000192000333007", "purpose": "Restaurace", "createdAt": "2024-09-18T20:00:00Z" },
+    { "id": "tx_010", "accountId": "acc_007", "amount": -340.8, "currency": "EUR", "counterpartyIban": "AT611904300234573201", "purpose": "Dovolená", "createdAt": "2024-09-20T15:45:00Z" },
+    { "id": "tx_011", "accountId": "acc_001", "amount": 5000, "currency": "CZK", "counterpartyIban": "CZ6108000000192000222008", "purpose": "Vrácení", "createdAt": "2024-09-22T10:10:00Z" },
+    { "id": "tx_012", "accountId": "acc_002", "amount": -780, "currency": "CZK", "counterpartyIban": "CZ6108000000192000111009", "purpose": "Energie", "createdAt": "2024-09-25T13:00:00Z" }
+  ],
+  "cards": [
+    { "id": "card_001", "accountId": "acc_001", "holderName": "Alice Nováková", "type": "DEBIT", "createdAt": "2024-01-15T10:05:00Z" },
+    { "id": "card_002", "accountId": "acc_002", "holderName": "Bohuslav Dvořák", "type": "CREDIT", "createdAt": "2024-02-08T11:35:00Z" },
+    { "id": "card_003", "accountId": "acc_006", "holderName": "František Horák", "type": "DEBIT", "createdAt": "2024-05-05T14:10:00Z" }
+  ]
+}

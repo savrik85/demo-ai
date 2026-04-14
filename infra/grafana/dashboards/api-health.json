@@ -1,0 +1,246 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "uid": "minibank-api-health",
+  "title": "API Health - MiniBank",
+  "tags": ["minibank", "bruno", "functional-tests"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": { "from": "now-6h", "to": "now" },
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Pass rate (last 10 min)",
+      "id": 1,
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "influxdb", "uid": "influxdb-bruno" },
+      "targets": [
+        {
+          "refId": "PASS",
+          "alias": "pass",
+          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'pass' AND time > now() - 10m",
+          "rawQuery": true,
+          "resultFormat": "time_series"
+        },
+        {
+          "refId": "FAIL",
+          "alias": "fail",
+          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'fail' AND time > now() - 10m",
+          "rawQuery": true,
+          "resultFormat": "time_series"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": { "reducers": ["sum"] }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "total",
+            "reduce": { "reducer": "sum" }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "red" },
+              { "value": 0.9, "color": "yellow" },
+              { "value": 0.99, "color": "green" }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Total requests (last 10 min)",
+      "id": 2,
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "influxdb", "uid": "influxdb-bruno" },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE time > now() - 10m",
+          "rawQuery": true,
+          "resultFormat": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "fixed", "fixedColor": "blue" }
+        }
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false },
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Failures (last 10 min)",
+      "id": 3,
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "influxdb", "uid": "influxdb-bruno" },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'fail' AND time > now() - 10m",
+          "rawQuery": true,
+          "resultFormat": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "green" },
+              { "value": 1, "color": "red" }
+            ]
+          }
+        }
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false },
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "p95 latency per endpoint",
+      "id": 4,
+      "gridPos": { "h": 10, "w": 18, "x": 0, "y": 6 },
+      "datasource": { "type": "influxdb", "uid": "influxdb-bruno" },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "SELECT percentile(\"duration_ms\", 95) FROM \"bruno_request\" WHERE $timeFilter GROUP BY time(1m), \"endpoint\" fill(null)",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "alias": "$tag_endpoint"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        }
+      },
+      "options": {
+        "legend": { "displayMode": "table", "placement": "right", "calcs": ["mean", "max"] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      }
+    },
+    {
+      "type": "bargauge",
+      "title": "Failures by test (last run)",
+      "id": 5,
+      "gridPos": { "h": 10, "w": 6, "x": 18, "y": 6 },
+      "datasource": { "type": "influxdb", "uid": "influxdb-bruno" },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'fail' AND time > now() - 10m GROUP BY \"test_name\"",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "alias": "$tag_test_name"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "continuous-RdYlGr" }
+        }
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false },
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Pass / Fail over time",
+      "id": 6,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 16 },
+      "datasource": { "type": "influxdb", "uid": "influxdb-bruno" },
+      "targets": [
+        {
+          "refId": "PASS",
+          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'pass' AND $timeFilter GROUP BY time(1m) fill(0)",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "alias": "pass"
+        },
+        {
+          "refId": "FAIL",
+          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'fail' AND $timeFilter GROUP BY time(1m) fill(0)",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "alias": "fail"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 70,
+            "stacking": { "mode": "normal", "group": "A" }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "pass" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "fail" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      }
+    }
+  ]
+}

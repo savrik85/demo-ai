@@ -1,0 +1,50 @@
+name: minibank-demo
+
+services:
+  api:
+    build:
+      context: ../api
+    image: minibank-api:local
+    container_name: minibank-api
+    ports:
+      - "4000:4000"
+    environment:
+      - API_VERSION=${API_VERSION:-v1}
+      - API_TOKEN=dev-token
+    restart: unless-stopped
+
+  influxdb:
+    image: influxdb:1.8
+    container_name: minibank-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - INFLUXDB_DB=bruno
+      - INFLUXDB_HTTP_AUTH_ENABLED=false
+      - INFLUXDB_REPORTING_DISABLED=true
+    volumes:
+      - influxdb_data:/var/lib/influxdb
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: minibank-grafana
+    depends_on:
+      - influxdb
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+      - GF_ANALYTICS_REPORTING_ENABLED=false
+      - GF_ANALYTICS_CHECK_FOR_UPDATES=false
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  influxdb_data:
+  grafana_data:

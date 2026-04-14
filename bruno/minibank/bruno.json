@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "MiniBank",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
