@@ -135,7 +135,7 @@ rm -f "$REPORT"
 
 echo
 echo "  Run $RUN_ID: pass=$PASS fail=$FAIL"
-echo "  Grafana: http://localhost:3000/d/minibank-api-health"
+echo "  Grafana: http://localhost:3010/d/minibank-api-health"
 echo
 
 exit $BRU_EXIT
