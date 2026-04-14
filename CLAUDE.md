@@ -7,7 +7,7 @@ Tohle je demo repo pro předvedení, jak Claude Code pomáhá s funkčním testo
 - **Testované API:** MiniBank REST (lokální json-server) na `http://localhost:4000`. Base path `/api/v1`. Bearer token `dev-token`.
 - **Specifikace:** `api/openapi.yaml` je zdroj pravdy. `api/openapi-v2.yaml` existuje jen pro maintenance use case (uc/03).
 - **Test tool:** **Bruno** CLI (`bru`). Kolekce žije v `bruno/minibank/`.
-- **Reporting:** `scripts/run-tests.sh` → InfluxDB → Grafana dashboard „API Health - MiniBank“ (`http://localhost:3000`).
+- **Reporting:** `scripts/run-tests.sh` → InfluxDB → Grafana dashboard „API Health - MiniBank“ (`http://localhost:3010`).
 
 ## Infra
 

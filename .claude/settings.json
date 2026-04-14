@@ -5,7 +5,7 @@
       "command": "mcp-grafana",
       "args": ["--transport", "stdio"],
       "env": {
-        "GRAFANA_URL": "http://localhost:3000",
+        "GRAFANA_URL": "http://localhost:3010",
         "GRAFANA_API_KEY": "${GRAFANA_SA_TOKEN}"
       }
     }
