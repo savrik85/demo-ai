@@ -113,7 +113,7 @@ done
 if [ "$INJECT_FLAKE" = "1" ]; then
   FLAKE_TS=$((TS_NS + (RESULTS_COUNT + 1) * 1000))
   echo "[run-tests] --inject-flake: přidávám syntetický fail do InfluxDB"
-  printf 'bruno_request,endpoint=GET_/accounts/:id/transactions,method=GET,result=fail,test_name=synthetic-flake,run_id=%s duration_ms=820,status=500i %s\n' \
+  printf 'bruno_request,endpoint=GET_/api/v1/accounts/:id/transactions,method=GET,result=fail,test_name=synthetic-flake,run_id=%s duration_ms=820,status=500i %s\n' \
     "$RUN_ID" "$FLAKE_TS" >> "$LINES_FILE"
 fi
 
