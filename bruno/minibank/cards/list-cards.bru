@@ -1,0 +1,30 @@
+meta {
+  name: list cards
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/cards
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("response is array of cards", function() {
+    const b = res.getBody();
+    expect(b).to.be.an("array");
+    if (b.length > 0) {
+      expect(b[0]).to.have.property("id");
+      expect(b[0]).to.have.property("accountId");
+      expect(b[0]).to.have.property("type");
+      expect(b[0].type).to.be.oneOf(["DEBIT", "CREDIT"]);
+    }
+  });
+  test("latency under 500ms", function() {
+    expect(res.getResponseTime()).to.be.below(500);
+  });
+}

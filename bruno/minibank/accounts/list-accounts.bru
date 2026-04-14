@@ -1,0 +1,34 @@
+meta {
+  name: list accounts
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/accounts
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("response is an array", function() {
+    expect(res.getBody()).to.be.an("array");
+  });
+  test("array contains accounts", function() {
+    const body = res.getBody();
+    expect(body.length).to.be.greaterThan(0);
+    expect(body[0]).to.have.property("id");
+    expect(body[0]).to.have.property("iban");
+    expect(body[0]).to.have.property("currency");
+  });
+  test("latency under 500ms", function() {
+    expect(res.getResponseTime()).to.be.below(500);
+  });
+}

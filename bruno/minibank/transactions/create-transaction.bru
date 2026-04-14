@@ -1,0 +1,36 @@
+meta {
+  name: create transaction
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/accounts/acc_001/transactions
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "amount": -500,
+    "currency": "CZK",
+    "counterpartyIban": "CZ6108000000192000123456",
+    "purpose": "Test payment"
+  }
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("response shape", function() {
+    const b = res.getBody();
+    expect(b.id).to.be.a("string");
+    expect(b.accountId).to.equal("acc_001");
+    expect(b.amount).to.equal(-500);
+    expect(b.currency).to.equal("CZK");
+  });
+  test("latency under 500ms", function() {
+    expect(res.getResponseTime()).to.be.below(500);
+  });
+}

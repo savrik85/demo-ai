@@ -1,0 +1,35 @@
+meta {
+  name: create card
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/cards
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "accountId": "acc_001",
+    "holderName": "Test Cardholder",
+    "type": "DEBIT"
+  }
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("response has id and matches input", function() {
+    const b = res.getBody();
+    expect(b.id).to.be.a("string");
+    expect(b.accountId).to.equal("acc_001");
+    expect(b.holderName).to.equal("Test Cardholder");
+    expect(b.type).to.equal("DEBIT");
+  });
+  test("latency under 500ms", function() {
+    expect(res.getResponseTime()).to.be.below(500);
+  });
+}

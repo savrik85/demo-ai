@@ -1,0 +1,36 @@
+meta {
+  name: create account
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/accounts
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "iban": "CZ6108000000192000999{{$randomInt}}",
+    "owner": "Test User",
+    "currency": "CZK",
+    "balance": 1000
+  }
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("response has generated id and matches input", function() {
+    const b = res.getBody();
+    expect(b.id).to.be.a("string");
+    expect(b.owner).to.equal("Test User");
+    expect(b.currency).to.equal("CZK");
+    expect(b.balance).to.equal(1000);
+  });
+  test("latency under 500ms", function() {
+    expect(res.getResponseTime()).to.be.below(500);
+  });
+}

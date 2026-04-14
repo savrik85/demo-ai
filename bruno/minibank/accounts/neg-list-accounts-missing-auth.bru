@@ -1,0 +1,29 @@
+meta {
+  name: negative - list accounts without auth
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/accounts
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("status is 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("error payload shape", function() {
+    const b = res.getBody();
+    expect(b.error).to.equal("unauthorized");
+    expect(b.message).to.be.a("string");
+  });
+  test("latency under 1000ms", function() {
+    expect(res.getResponseTime()).to.be.below(1000);
+  });
+}

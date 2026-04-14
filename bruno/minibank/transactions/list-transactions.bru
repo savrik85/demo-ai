@@ -1,0 +1,33 @@
+meta {
+  name: list transactions for account
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/accounts/acc_001/transactions
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("body has items and total", function() {
+    const b = res.getBody();
+    expect(b).to.have.property("items");
+    expect(b).to.have.property("total");
+    expect(b.items).to.be.an("array");
+    expect(b.total).to.be.a("number");
+  });
+  test("all items belong to acc_001", function() {
+    const items = res.getBody().items;
+    items.forEach(function(tx) {
+      expect(tx.accountId).to.equal("acc_001");
+    });
+  });
+  test("latency under 500ms", function() {
+    expect(res.getResponseTime()).to.be.below(500);
+  });
+}

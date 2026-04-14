@@ -1,0 +1,35 @@
+meta {
+  name: negative - create account with invalid IBAN
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/accounts
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "iban": "NOT_A_VALID_IBAN",
+    "owner": "Test User",
+    "currency": "CZK",
+    "balance": 100
+  }
+}
+
+tests {
+  test("status is 400", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+  test("error payload points to iban", function() {
+    const b = res.getBody();
+    expect(b.error).to.equal("validation");
+    expect(b.field).to.equal("iban");
+    expect(b.message).to.be.a("string");
+  });
+  test("latency under 1000ms", function() {
+    expect(res.getResponseTime()).to.be.below(1000);
+  });
+}
