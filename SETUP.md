@@ -43,7 +43,7 @@ docker compose -f infra/docker-compose.yml build   # vybuilduje minibank-api:loc
 ```bash
 ./scripts/start.sh
 
-# V prohlížeči: http://localhost:3000
+# V prohlížeči: http://localhost:3010
 #   login: admin / admin (po prvním přihlášení nastaví heslo — klidně nech admin)
 #   Administration → Users and access → Service accounts → Add service account
 #     name: claude-mcp, role: Viewer

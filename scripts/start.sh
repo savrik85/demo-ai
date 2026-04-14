@@ -30,9 +30,9 @@ for i in {1..30}; do
   [ "$i" = "30" ] && { echo "[start] InfluxDB did not become ready in 30s" >&2; exit 1; }
 done
 
-echo "[start] waiting for Grafana on :3000 ..."
+echo "[start] waiting for Grafana on :3010 ..."
 for i in {1..30}; do
-  if curl -fsS http://localhost:3000/api/health >/dev/null 2>&1; then
+  if curl -fsS http://localhost:3010/api/health >/dev/null 2>&1; then
     echo "[start] Grafana ready"
     break
   fi
@@ -45,6 +45,6 @@ cat <<EOF
   Infra running.
     MiniBank API:  http://localhost:4000   (Bearer dev-token)
     InfluxDB:      http://localhost:8086   (db: bruno)
-    Grafana:       http://localhost:3000   (admin / admin)
+    Grafana:       http://localhost:3010   (admin / admin)
 
 EOF
