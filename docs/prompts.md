@@ -21,7 +21,22 @@ Po dokončení spusť kolekci (./scripts/run-tests.sh) a ukaž mi shrnutí — i
 
 ---
 
-## Prompt 2 — `uc/02-spec-driven`
+## Prompt 2 — `uc/02-spec-driven` (zúžená demo varianta — rychlá)
+
+```
+V api/openapi.yaml máš MiniBank REST API. Cílem je vygenerovat funkční Bruno kolekci POUZE pro resource "accounts" do bruno/minibank/accounts/. Transactions ani cards teď neřeš.
+
+Postupuj podle konvencí v CLAUDE.md. Pokryj:
+- happy path pro každý endpoint (list, get, create) — status, response schema check, latency budget 500 ms,
+- 3 klíčové negativní scénáře: invalid IBAN pattern, invalid currency enum, missing Bearer token,
+- 1 edge case: prázdný filtr / paginace boundary.
+
+Používej {{baseUrl}} a {{token}} z environments/local.bru.
+
+Po dokončení spusť ./scripts/run-tests.sh a ukaž mi report.
+```
+
+### Plná varianta (pokud máš víc času — ~3–5 min)
 
 ```
 V api/openapi.yaml máš MiniBank REST API (účty, transakce, karty). Cílem je vygenerovat kompletní funkční Bruno kolekci do bruno/minibank/.
@@ -33,7 +48,7 @@ Postupuj podle konvencí v CLAUDE.md. Pro každý endpoint pokrej:
 
 Používej environment proměnné z environments/local.bru, žádné hardcoded URL ani tokeny.
 
-Po dokončení spusť ./scripts/run-tests.sh a ukaž mi report. Pokud něco není zelené, rozhodni: je to bug v testu, nebo v API? Shrň to.
+Po dokončení spusť ./scripts/run-tests.sh a ukaž mi report.
 ```
 
 ---
