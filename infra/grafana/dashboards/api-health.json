@@ -15,57 +15,28 @@
   "panels": [
     {
       "type": "stat",
-      "title": "Pass rate (last 10 min)",
+      "title": "Passed (last 10 min)",
       "id": 1,
       "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
       "datasource": { "type": "influxdb", "uid": "influxdb-bruno" },
       "targets": [
         {
-          "refId": "PASS",
-          "alias": "pass",
+          "refId": "A",
           "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'pass' AND time > now() - 10m",
           "rawQuery": true,
           "resultFormat": "time_series"
-        },
-        {
-          "refId": "FAIL",
-          "alias": "fail",
-          "query": "SELECT count(\"duration_ms\") FROM \"bruno_request\" WHERE \"result\" = 'fail' AND time > now() - 10m",
-          "rawQuery": true,
-          "resultFormat": "time_series"
-        }
-      ],
-      "transformations": [
-        {
-          "id": "reduce",
-          "options": { "reducers": ["sum"] }
-        },
-        {
-          "id": "calculateField",
-          "options": {
-            "mode": "reduceRow",
-            "alias": "total",
-            "reduce": { "reducer": "sum" }
-          }
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              { "value": null, "color": "red" },
-              { "value": 0.9, "color": "yellow" },
-              { "value": 0.99, "color": "green" }
-            ]
-          }
+          "unit": "short",
+          "color": { "mode": "fixed", "fixedColor": "green" }
         },
         "overrides": []
       },
       "options": {
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "textMode": "auto",
+        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false },
+        "textMode": "value",
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center"
