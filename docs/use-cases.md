@@ -61,30 +61,49 @@ Tohle je **ideální stav** — investice do kontextu se vrací exponenciálně.
 ### Co Claude udělá
 
 1. Přečte OpenAPI spec a CLAUDE.md.
-2. Pro každý endpoint vygeneruje:
-   - **happy path** (status, schema check, latency budget).
-   - **negativní testy**: invalid enum, missing required field, bad IBAN pattern, missing/bad auth.
-   - **edge cases**: paginace boundary, prázdný výsledek, atd.
+2. Pro resource **accounts** vygeneruje:
+   - **happy path** pro list / get / create (status, schema check, latency budget 500 ms).
+   - **3 klíčové negativní scénáře**: invalid IBAN pattern, invalid currency enum, missing Bearer token.
+   - **1 edge case**: prázdný filtr / paginace boundary.
 3. Respektuje konvence z CLAUDE.md (pojmenování, struktura, asserty).
 4. Spustí `run-tests.sh` a ověří zelenou.
+
+> **Poznámka:** pro demo vědomě zužujeme scope na jednu oblast (`accounts`). Princip je identický i pro další resources — agent by stejný pattern aplikoval na `transactions` a `cards`, jen by to trvalo déle.
 
 ### Pointa
 
 **Řádový rozdíl oproti UC/01**:
-- 3–4× víc souborů (happy + negativní + edge per endpoint).
-- Konzistentní pojmenování a struktura.
+- Konzistentní pojmenování a struktura (podle CLAUDE.md konvencí).
 - Negativní scénáře, které by tester jinak zapomněl.
-- Asserty checkují tvar chyby, ne jen status.
+- Asserty checkují tvar chyby (error/message/field), ne jen status.
+- Funkční hned napoprvé.
 
 → *„Stejný agent, stejný čas — ale výstup je jinde. CLAUDE.md je investice, která se vrací při každém promptu."*
 
 ### Kontrast (ukaž publiku po dokončení)
 
 ```bash
-ls bruno/minibank/**/*.bru | wc -l
+ls bruno/minibank/accounts/*.bru | wc -l     # ~7-9 souborů pro jeden resource
 ```
 
 ### Prompt
+
+```
+V api/openapi.yaml máš MiniBank REST API. Cílem je vygenerovat funkční Bruno kolekci POUZE pro resource "accounts" do bruno/minibank/accounts/. Transactions ani cards teď neřeš.
+
+Postupuj podle konvencí v CLAUDE.md. Pokryj:
+- happy path pro každý endpoint (list, get, create) — status, response schema check, latency budget 500 ms,
+- 3 klíčové negativní scénáře: invalid IBAN pattern, invalid currency enum, missing Bearer token,
+- 1 edge case: prázdný filtr / paginace boundary.
+
+Používej {{baseUrl}} a {{token}} z environments/local.bru.
+
+Po dokončení spusť ./scripts/run-tests.sh a ukaž mi report.
+```
+
+### Kdyby bylo hodně času (rozšířená varianta — volitelně)
+
+Pokud chceš ukázat plný rozsah a nevadí ti delší čekání (3–5 min), použij tenhle prompt místo předchozího:
 
 ```
 V api/openapi.yaml máš MiniBank REST API (účty, transakce, karty). Cílem je vygenerovat kompletní funkční Bruno kolekci do bruno/minibank/.
@@ -96,7 +115,7 @@ Postupuj podle konvencí v CLAUDE.md. Pro každý endpoint pokrej:
 
 Používej environment proměnné z environments/local.bru, žádné hardcoded URL ani tokeny.
 
-Po dokončení spusť ./scripts/run-tests.sh a ukaž mi report. Pokud něco není zelené, rozhodni: je to bug v testu, nebo v API? Shrň to.
+Po dokončení spusť ./scripts/run-tests.sh a ukaž mi report.
 ```
 
 ---
