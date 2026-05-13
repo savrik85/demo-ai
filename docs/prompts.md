@@ -12,11 +12,26 @@ git checkout <branch>
 ## Prompt 1 — `uc/01-from-scratch`
 
 ```
-Jsem tester a právě mi přistál nový task: vytvořit funkční test suite pro REST API, které běží lokálně na http://localhost:4000. Nemám OpenAPI ani jinou dokumentaci — vím jen, že k němu je potřeba Bearer token ("dev-token" pro lokální prostředí) a že base path je pravděpodobně /api/v1/.
+Jsem tester a právě mi přistál nový task: vytvořit funkční testy pro MiniBank — REST API i frontend webovou aplikaci. API běží na http://localhost:4000, frontend na http://localhost:4001. Bearer token pro lokální prostředí je "dev-token".
 
-Zjisti sám, co API umí: sondou přes curl probe několik pravděpodobných endpointů (accounts, transactions, cards...), analyzuj odpovědi a z nich si odvoď strukturu. Pak založ Bruno kolekci v bruno/minibank/ pokrývající základní CRUD nad hlavními resources. Každý request má minimálně 2 assertions (status + základní tvar odpovědi).
+Pro urychlení spusť ve stejné zprávě DVA paralelní subagent tasky (dva Task tool calls najednou). Každý pracuje nezávisle a vrátí mi výsledek.
 
-Po dokončení spusť kolekci (./scripts/run-tests.sh) a ukaž mi shrnutí — i to, co se ti nepodařilo zjistit bez specifikace.
+**Agent A — Backend testy podle test analýzy**
+Vstup: docs/test-analyza.docx (kompletní QA analýza — scope, validační pravidla, katalog test cases). Přečti dokument (lze přes python-docx) a vygeneruj základní funkční Bruno kolekci do bruno/minibank/ podle konvencí v CLAUDE.md. Pokryj:
+- happy path pro každý endpoint v scope (accounts, transactions, cards),
+- 3–5 klíčových negativních scénářů identifikovaných v analýze (invalid IBAN, invalid currency, missing auth, …).
+Žádné hardcoded URL/tokeny — používej {{baseUrl}} a {{token}} z environments/local.bru.
+
+**Agent B — Frontend testy (vlastní analýza)**
+Pro FE žádný analytický dokument nemáme. Prozkoumej UI sám:
+- Přečti frontend/index.html a frontend/app.js (najdeš tam data-testid selektory).
+- Identifikuj hlavní user flows: login, seznam účtů, detail s transakcemi, vytvoření účtu, vytvoření transakce, logout.
+- Vygeneruj základní Playwright testy do playwright/ pomocí fixtures z playwright/conftest.py (`page`, `logged_in_page`, `base_url`). Pokryj happy path pro každý flow + 1–2 negativní (neplatný token, validation error ve formuláři).
+
+Po dokončení obou agentů (a teprve potom):
+1. ./scripts/run-tests.sh — BE testy.
+2. ./scripts/run-fe-tests.sh — FE testy.
+3. Krátké shrnutí: co prošlo, co failuje, a co případně nebylo dostatečně popsané v analýze nebo v UI.
 ```
 
 ---
