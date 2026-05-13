@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt — uc/01-from-scratch</title>
+  <style>
+    :root {
+      --csob-blue: #003DA5;
+      --csob-blue-dark: #002E7A;
+      --csob-cyan: #00A9E0;
+      --text: #ffffff;
+      --muted: #a8c3ec;
+      --code-bg: rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--csob-blue);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 4vh 6vw;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 2vh;
+      border-bottom: 3px solid var(--csob-cyan);
+      margin-bottom: 3vh;
+      flex-shrink: 0;
+    }
+
+    .label {
+      font-size: clamp(0.72rem, 0.88vw, 0.96rem);
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(1.28rem, 1.92vw, 1.92rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h1 code {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.1em 0.4em;
+      border-radius: 6px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      color: var(--csob-cyan);
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 1vw;
+    }
+
+    pre.prompt {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: clamp(0.76rem, 1.08vw, 1.16rem);
+      line-height: 1.55;
+      background: var(--code-bg);
+      border-left: 4px solid var(--csob-cyan);
+      padding: 3vh 3vw;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      color: #f3f7ff;
+    }
+
+    pre.prompt .agent {
+      color: var(--csob-cyan);
+      font-weight: 700;
+    }
+
+    pre.prompt .emph {
+      color: #ffd56b;
+      font-weight: 600;
+    }
+
+    footer {
+      padding-top: 2vh;
+      margin-top: 2vh;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(0.6rem, 0.72vw, 0.8rem);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Custom scrollbar */
+    main::-webkit-scrollbar { width: 10px; }
+    main::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 5px; }
+    main::-webkit-scrollbar-thumb { background: var(--csob-cyan); border-radius: 5px; }
+
+    /* Press F to toggle fullscreen */
+    .hint {
+      position: fixed;
+      bottom: 1vh;
+      right: 1vw;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="label">Prompt 1</div>
+      <h1>Use case: <code>uc/01-from-scratch</code></h1>
+    </div>
+    <div class="label">MiniBank · BE + FE testy</div>
+  </header>
+
+  <main>
+<pre class="prompt">Jsem tester a právě mi přistál nový task: vytvořit funkční testy pro MiniBank — REST API i frontend webovou aplikaci. API běží na http://localhost:4000, frontend na http://localhost:4001. Bearer token pro lokální prostředí je "dev-token".
+
+Pro urychlení spusť ve stejné zprávě <span class="emph">DVA paralelní subagent tasky</span> (dva Task tool calls najednou). Každý pracuje nezávisle a vrátí mi výsledek.
+
+<span class="agent">Agent A — Backend testy podle test analýzy</span>
+Vstup: docs/test-analyza.docx (kompletní QA analýza — scope, validační pravidla, katalog test cases). Přečti dokument (lze přes python-docx) a vygeneruj základní funkční Bruno kolekci do bruno/minibank/ podle konvencí v CLAUDE.md. Pokryj:
+- happy path pro každý endpoint v scope (accounts, transactions, cards),
+- 3–5 klíčových negativních scénářů identifikovaných v analýze (invalid IBAN, invalid currency, missing auth, …).
+Žádné hardcoded URL/tokeny — používej {{baseUrl}} a {{token}} z environments/local.bru.
+
+<span class="agent">Agent B — Frontend testy (vlastní analýza)</span>
+Pro FE žádný analytický dokument nemáme. Prozkoumej UI sám:
+- Přečti frontend/index.html a frontend/app.js (najdeš tam data-testid selektory).
+- Identifikuj hlavní user flows: login, seznam účtů, detail s transakcemi, vytvoření účtu, vytvoření transakce, logout.
+- Vygeneruj základní Playwright testy do playwright/ pomocí fixtures z playwright/conftest.py (page, logged_in_page, base_url). Pokryj happy path pro každý flow + 1–2 negativní (neplatný token, validation error ve formuláři).
+
+<span class="emph">Po dokončení obou agentů</span> (a teprve potom):
+1. ./scripts/run-tests.sh — BE testy.
+2. ./scripts/run-fe-tests.sh — FE testy.
+3. Krátké shrnutí: co prošlo, co failuje, a co případně nebylo dostatečně popsané v analýze nebo v UI.</pre>
+  </main>
+
+  <footer>
+    <span>Stiskni <strong>F11</strong> pro fullscreen · <strong>Cmd/Ctrl + / -</strong> pro zoom</span>
+    <span>docs/prompts.md · docs/test-analyza.docx</span>
+  </footer>
+</body>
+</html>
