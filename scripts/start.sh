@@ -40,10 +40,21 @@ for i in {1..30}; do
   [ "$i" = "30" ] && { echo "[start] Grafana did not become ready in 30s" >&2; exit 1; }
 done
 
+echo "[start] waiting for Frontend on :4001 ..."
+for i in {1..30}; do
+  if curl -fsS -o /dev/null http://localhost:4001/; then
+    echo "[start] Frontend ready"
+    break
+  fi
+  sleep 1
+  [ "$i" = "30" ] && { echo "[start] Frontend did not become ready in 30s" >&2; exit 1; }
+done
+
 cat <<EOF
 
   Infra running.
     MiniBank API:  http://localhost:4000   (Bearer dev-token)
+    Frontend:      http://localhost:4001
     InfluxDB:      http://localhost:8086   (db: bruno)
     Grafana:       http://localhost:3010   (admin / admin)
 

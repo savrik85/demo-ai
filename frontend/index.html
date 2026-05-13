@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniBank</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">MiniBank</h1>
+    <div id="user-area" class="user-area" hidden>
+      <span class="badge" data-testid="user-badge">demo session</span>
+      <button id="logout-btn" class="btn btn-ghost" data-testid="logout-btn">Odhlásit</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- LOGIN VIEW -->
+    <section id="view-login" class="view" data-testid="view-login">
+      <div class="card card-narrow">
+        <h2>Přihlášení</h2>
+        <p class="muted">Zadej API token (pro demo použij <code>dev-token</code>).</p>
+        <form id="login-form" class="stack">
+          <label>
+            API token
+            <input
+              id="token-input"
+              type="text"
+              autocomplete="off"
+              placeholder="dev-token"
+              data-testid="token-input"
+              required
+            />
+          </label>
+          <button type="submit" class="btn btn-primary" data-testid="login-btn">Přihlásit</button>
+          <p id="login-error" class="error" data-testid="login-error" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS LIST -->
+    <section id="view-accounts" class="view" data-testid="view-accounts" hidden>
+      <div class="row-between">
+        <h2>Moje účty</h2>
+        <button id="new-account-btn" class="btn btn-primary" data-testid="new-account-btn">+ Nový účet</button>
+      </div>
+      <div id="accounts-list" class="grid" data-testid="accounts-list"></div>
+      <p id="accounts-empty" class="muted" data-testid="accounts-empty" hidden>Žádné účty.</p>
+    </section>
+
+    <!-- ACCOUNT DETAIL -->
+    <section id="view-account-detail" class="view" data-testid="view-account-detail" hidden>
+      <button class="btn btn-ghost" data-action="back-to-accounts" data-testid="back-to-accounts">← Zpět</button>
+      <div class="card">
+        <h2 id="detail-owner" data-testid="detail-owner"></h2>
+        <p class="muted">
+          <span id="detail-iban" data-testid="detail-iban"></span>
+        </p>
+        <p class="balance">
+          <span id="detail-balance" data-testid="detail-balance"></span>
+          <span id="detail-currency" data-testid="detail-currency"></span>
+        </p>
+      </div>
+
+      <div class="row-between">
+        <h3>Transakce</h3>
+        <button id="new-tx-btn" class="btn btn-primary" data-testid="new-tx-btn">+ Nová transakce</button>
+      </div>
+      <ul id="tx-list" class="tx-list" data-testid="tx-list"></ul>
+      <p id="tx-empty" class="muted" data-testid="tx-empty" hidden>Žádné transakce.</p>
+    </section>
+
+    <!-- NEW ACCOUNT MODAL -->
+    <section id="modal-new-account" class="modal" data-testid="modal-new-account" hidden>
+      <div class="card card-narrow">
+        <h3>Nový účet</h3>
+        <form id="new-account-form" class="stack">
+          <label>Jméno majitele
+            <input name="owner" required data-testid="account-owner" />
+          </label>
+          <label>IBAN
+            <input name="iban" placeholder="CZ65 0800 0000 1920 0014 5399" required data-testid="account-iban" />
+          </label>
+          <label>Měna
+            <select name="currency" data-testid="account-currency">
+              <option>CZK</option>
+              <option>EUR</option>
+              <option>USD</option>
+            </select>
+          </label>
+          <label>Počáteční zůstatek
+            <input name="balance" type="number" min="0" step="0.01" value="0" required data-testid="account-balance" />
+          </label>
+          <p class="form-error" data-error-for="new-account" data-testid="new-account-error" hidden></p>
+          <div class="row-end">
+            <button type="button" class="btn btn-ghost" data-action="close-modal" data-testid="cancel-new-account">Zrušit</button>
+            <button type="submit" class="btn btn-primary" data-testid="submit-new-account">Vytvořit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- NEW TRANSACTION MODAL -->
+    <section id="modal-new-tx" class="modal" data-testid="modal-new-tx" hidden>
+      <div class="card card-narrow">
+        <h3>Nová transakce</h3>
+        <form id="new-tx-form" class="stack">
+          <label>Částka
+            <input name="amount" type="number" step="0.01" required data-testid="tx-amount" />
+          </label>
+          <label>Měna
+            <select name="currency" data-testid="tx-currency">
+              <option>CZK</option>
+              <option>EUR</option>
+              <option>USD</option>
+            </select>
+          </label>
+          <label>Protiúčet (IBAN)
+            <input name="counterpartyIban" placeholder="CZ65 0800 0000 1920 0014 5399" required data-testid="tx-iban" />
+          </label>
+          <p class="form-error" data-error-for="new-tx" data-testid="new-tx-error" hidden></p>
+          <div class="row-end">
+            <button type="button" class="btn btn-ghost" data-action="close-modal" data-testid="cancel-new-tx">Zrušit</button>
+            <button type="submit" class="btn btn-primary" data-testid="submit-new-tx">Odeslat</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" data-testid="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
